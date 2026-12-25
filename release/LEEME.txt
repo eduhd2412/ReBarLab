@@ -1,0 +1,134 @@
+﻿ReBarLab 1.3 - Resizable BAR en la Radeon RX 580X SIN flashear la BIOS
+=======================================================================
+
+QUE ES
+  Una aplicacion UEFI (BOOTx64.efi) que se arranca desde un USB, antes de Windows.
+  Hace lo que la BIOS de tu placa no sabe hacer: agranda la ventana BAR0 de la GPU
+  (de 256 MB a 512 MB / 1 GB / 2 GB) y despues entrega el control a Windows, que arranca
+  normal en esa misma sesion.
+
+  - No escribe en la BIOS, ni en la NVRAM, ni en el disco.
+  - No es permanente: hay que arrancar desde el USB cada vez que quieras ReBAR.
+    Quitando el USB, el PC arranca exactamente como antes.
+  - El cambio se hace con la GPU "apagada" a nivel PCI, se verifica leyendo los
+    registros y, si algo no cuadra, se revierte solo.
+
+LO QUE SE APRENDIO CON TUS PRUEBAS REALES
+  Log 1 (v1.0): tu BIOS (AMI Aptio IV) no deja leer la configuracion PCIe extendida por el
+     metodo estandar, y numera los BAR a su manera. Eso se corrigio en la v1.1.
+  Log 2 (v1.1): FUNCIONO. Se leyo la zona extendida por MMCONFIG (0xF8000000), se encontro
+     la capacidad Resizable BAR (en 0x200) y tu RX 580X soporta 256 MB, 512 MB, 1 GB, 2 GB y
+     4 GB (ahora mismo esta en 256 MB). Crecer BAR0 en su sitio (0x800000000) pisaria otros
+     dispositivos (audio 1B.0, SMBus 1F.3 y las dos tarjetas de red), asi que la unica salida
+     es mover BAR0 y BAR2 JUNTOS a un hueco libre.
+  Prueba 3 (v1.2, aplicado de verdad): la parte de hardware FUNCIONO. BAR0 paso a 1 GB, la
+     GPU acepto el cambio, la CPU llega a su memoria en la direccion nueva y Windows arranco.
+     Pero v1.2 puso la tarjeta en 0x840000000 y a Windows no le gusto: dejo la Radeon con
+     "Codigo 12" (no hay recursos suficientes), no cargo el driver de AMD y el monitor se
+     quedo en el logo de arranque (Windows siguio vivo con el controlador basico 800x600).
+  Causa (leida de tu archivo ReBar_LogConf): la tabla ACPI de tu placa le dice a Windows que
+     la memoria de 64 bits que puede repartir va de 0x41F000000 a 0x81EFFFFFF (16 GB: desde
+     el final de tu RAM hasta el ultimo BAR que asigno la BIOS). 0x840000000 queda FUERA de
+     esa ventana, y Windows solo acepta direcciones dentro de ella.
+  v1.3 (esta): ya no sube la ventana hasta el limite fisico de la CPU. La estima igual que
+     el ACPI (del final de la RAM al ultimo rango de la BIOS) y busca el hueco MAS CERCANO a
+     la posicion actual, con los BAR vecinos pegados debajo de BAR0. Con TU disposicion real
+     el resultado esperado es: BAR0 (1 GB) en 0x7C0000000, BAR2 en 0x7BFE00000 y la ventana
+     del puente de la CPU en 0x7BFE00000-0x7FFFFFFFF: todo DENTRO de lo que Windows acepta.
+
+HONESTIDAD (leer)
+  - Esto sigue sin poder probarse en tu hardware antes de que lo ejecutes tu. Se probo
+    contra un simulador con TU topologia real (106 comprobaciones, con las dos formas de
+    numerar BAR, con detectores de errores de memoria) y se reviso por separado contra las
+    especificaciones UEFI y PCIe. Las v1.0, v1.1 y v1.2 funcionaron en tu PC hasta donde llegaban.
+  - NO esta garantizado. Esta vez la direccion ya cae dentro de lo que declara tu ACPI, pero
+    Windows (y el driver de AMD) aun pueden tener otras objeciones que desde el USB no se
+    ven. Si pasa, reinicias SIN el USB y todo vuelve a la normalidad. No hay nada permanente.
+  - Al mover BAR0, la pantalla de arranque de la GOP puede verse congelada o en negro unos
+    segundos hasta que Windows cargue el driver de AMD. La imagen del monitor sale del
+    interior de la GPU, asi que no se apaga.
+  - Aun con exito, la ganancia en juegos suele ser pequena: tu i7-3770 limita mas que la
+    tarjeta. El interes real es comprobar que funciona y medir.
+
+0) REQUISITOS (ya los cumples segun tus informes)
+  - Windows arrancando en UEFI + GPT, CSM desactivado, Above 4G Decoding activo.
+  - Secure Boot DESACTIVADO (en tu H61 no existe, normalmente no hay problema).
+  - Los valores de registro del driver AMD ya aplicados con Ejecutar_ReBAR.bat opcion 2.
+  - BAR0 de la GPU por encima de 4 GB (en tu PC esta en 0x800000000: cumple).
+
+1) UN PENDRIVE FAT32
+  Cualquier pendrive vale (basta 1 GB). Debe estar en FAT32, porque el firmware UEFI no
+  lee exFAT ni NTFS. Si no lo esta, formatealo tu mismo (BORRA su contenido):
+    - Explorador de archivos > clic derecho sobre el USB > Formatear > FAT32, o
+    - Rufus (sistema de archivos FAT32).
+  El script NUNCA formatea ni toca discos que no sean USB.
+
+2) PASOS (como ya hiciste, pero con los archivos nuevos)
+  a) Sustituye los archivos viejos por estos y ejecuta Ejecutar_USB_ReBAR.bat.
+  b) Opcion 2: prepara el USB en modo PRUEBA (solo lectura). Reinicia con el USB puesto,
+     pulsa la tecla del menu de arranque (F11, F12, F8, F9 o Esc segun la placa) y elige
+     la entrada UEFI del USB.
+  c) En Windows: opcion 5 -> muestra el log y guarda una copia en el Escritorio.
+     GUARDA ESE LOG (compartelo si pides ayuda).
+  d) Lo que debe decir ahora, en el log (las 3 primeras ya salieron en tu log anterior):
+       - "Usando MMCONFIG en 0x... validado contra PciIo"
+       - "Capacidad Resizable BAR encontrada" y los tamanos que soporta tu tarjeta
+       - "Ventana MMIO de 64 bits del host bridge: ..."
+       - NUEVO: "Ventana estimada: 0x41F000000 - 0x81EF05FFF" (el rango que declara el ACPI)
+       - NUEVO: "Hueco libre encontrado: 0x7BFE00000 - 0x7FFFFFFFF" y
+         "BAR0 (0x800000000) se movera a 0x7C0000000"  (esos numeros, o muy parecidos)
+       - Un RESULTADO final. Si dice "SI hay plan reubicando BAR0 a 0x...": ya se puede
+         intentar con la opcion 7. Si dice "NO CONCLUYENTE", "SIN CAMBIOS" o que la tarjeta
+         no expone ReBAR: comparte el log si pides ayuda.
+  e) Opcion 7 (APLICAR 1 GB reubicando BAR0). Reinicia con el USB puesto y arranca desde
+     la entrada UEFI del USB.
+  f) Comprueba en Windows: GPU-Z (Resizable BAR: Enabled; si no dice Enabled, mira
+     tambien el Administrador de dispositivos: la GPU no debe tener icono de aviso)
+     y ejecuta Ejecutar_ReBAR.bat opcion 1 (diagnostico). Vuelve a abrir la opcion 5
+     de este menu y guarda el log tambien.
+
+3) DEJARLO COMO ANTES
+  - Quita el USB: el PC arranca normal. No hay nada que desinstalar en el PC.
+  - Opcion 6 limpia el USB (y restaura lo que hubiera si ya tenia un EFI\BOOT\BOOTx64.efi).
+
+4) SI ALGO SALE MAL
+  - Despues de aplicarlo, usa REINICIAR. No suspendas ni hibernes: al reanudar, el firmware
+    puede restaurar las ventanas originales y el estado de ReBAR deja de ser fiable.
+  - Pantalla negra o colgado: mantener el boton de encendido para apagar, quitar el USB, encender.
+  - Si aun asi hay algo raro: apagar con el interruptor de la fuente 30 segundos.
+  - Windows con pantalla de error o Codigo 12/43 en la GPU: arranca sin el USB. Si ya
+    habias aplicado y quieres averiguar que paso, arranca otra vez con el USB aplicado,
+    espera 2 minutos y ejecuta Ejecutar_Diagnostico_Falla.bat y Ejecutar_LogConf.bat (estan
+    en la carpeta diagnostics/ del repositorio); los .txt quedan en el Escritorio.
+  - Nada de esto es permanente, ni toca la BIOS.
+  - "SIN CAMBIOS (motivo arriba)": ReBarLab se nego a tocar nada porque detecto un riesgo
+    (conflicto de direcciones, RAM en el rango, ventana demasiado pequena, etc.).
+
+5) TAMANOS
+  - 1 GB (codigo 10): el valor sensato. Si no cabe, ReBarLab prueba 512 MB (codigo 9).
+  - 2 GB (codigo 11): el maximo razonable para una tarjeta de 4 GB. Con tu PC real el
+    simulador da: BAR0 en 0x780000000, BAR2 en 0x77FE00000 y ventana del puente en
+    0x77FE00000-0x7FFFFFFFF (dentro de lo que declara el ACPI). Se hace en dos pasos:
+    opcion 8 (PRUEBA de 2 GB, solo lectura; arranca por el USB, opcion 5 y revisa el log) y,
+    si dice "SI hay plan reubicando BAR0 a 0x780000000 (2 GB)", opcion 4 (APLICAR 2 GB).
+    Para volver a 1 GB: opcion 7.
+  - No uses 4 GB o mas en una Polaris de 4 GB: rompe DirectX/Vulkan/OpenGL. ReBarLab trae
+    un tope (maxsize=11) para impedirlo.
+
+6) ARCHIVOS
+  BOOTx64.efi              La aplicacion UEFI (version 1.3). SHA-256:
+                           f7ae295fe72a6d65261c28258c47a2464b64d28f9e74f3f8528ea8d7dac38fb8
+                           El script Preparar_USB_ReBAR.ps1 comprueba este valor al copiarla.
+                           (La primera linea del log debe decir "ReBarLab 1.3".)
+  rebarlab_fuente.c        El codigo fuente completo, para que puedas auditarlo.
+  Preparar_USB_ReBAR.ps1   Prepara/deshace el USB.
+  Ejecutar_USB_ReBAR.bat   Menu para el script anterior.
+
+7) AJUSTES AVANZADOS (archivo rebar.cfg en la raiz del USB, texto plano)
+  mode=probe|apply     probe = solo lectura (por defecto)
+  size=9|10|11         tamano MAXIMO pedido: 9=512 MB, 10=1 GB, 11=2 GB (si no cabe, baja)
+  maxsize=11           tope de seguridad
+  chain=1              1 = arrancar Windows al terminar; 0 = quedarse en pantalla
+  pause=6              segundos de espera antes de arrancar Windows
+  allowmove=0          1 permite reubicar BAR0 en un hueco libre si no cabe en su sitio
+  vendor=0x1002        fabricante de la GPU a buscar (0x1002 = AMD)

@@ -1,0 +1,8 @@
+# Los scripts de Windows deben conservar sus bytes exactos (BOM UTF-8 y saltos CRLF).
+*.ps1 -text
+*.bat -text
+release/LEEME.txt -text
+*.efi binary
+*.c text eol=lf
+*.md text eol=lf
+*.sh text eol=lf

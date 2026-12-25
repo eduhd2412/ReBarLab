@@ -1,0 +1,5 @@
+*.obj
+*.o
+tests/h_*
+tests/harness_bin*
+rebar.log

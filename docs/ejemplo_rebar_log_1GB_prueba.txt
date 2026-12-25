@@ -1,0 +1,73 @@
+﻿ReBarLab 1.3 - Resizable BAR sin flashear la BIOS
+Config: modo=probe size=10 maxsize=11 chain=1 pause=6 allowmove=0 vendor=0x1002
+--- Dispositivos PCI (16) ---
+00:00.0 8086:0150 clase 06:00 tipo 0
+00:01.0 8086:0151 clase 06:04 tipo 1
+    puente: bus 1..1 ventana prefetchable 0x800000000-0x8101FFFFF
+01:00.0 1002:67DF clase 03:00 tipo 0
+    PciIo-BAR0 mem pref 64b base 0x800000000 tamanio 0x10000000
+    PciIo-BAR1 mem pref 64b base 0x810000000 tamanio 0x200000
+    PciIo-BAR2 io base 0xE000 tamanio 0x100
+    PciIo-BAR3 mem base 0xF7E00000 tamanio 0x40000
+01:00.1 1002:AAF0 clase 04:03 tipo 0
+    PciIo-BAR0 mem 64b base 0xF7E60000 tamanio 0x4000
+00:1A.0 8086:1C2D clase 0C:03 tipo 0
+    PciIo-BAR0 mem base 0xF7F02000 tamanio 0x1000
+00:1B.0 8086:1C20 clase 04:03 tipo 0
+    PciIo-BAR0 mem 64b base 0x81EF00000 tamanio 0x4000
+00:1C.0 8086:1C10 clase 06:04 tipo 1
+    puente: bus 2..2 ventana prefetchable (apagada) 0xFFF00000-0xFFFFF
+00:1C.3 8086:1C16 clase 06:04 tipo 1
+    puente: bus 3..3 ventana prefetchable 0x810400000-0x8104FFFFF
+03:00.0 10EC:8168 clase 02:00 tipo 0
+    PciIo-BAR0 io base 0xD000 tamanio 0x100
+    PciIo-BAR2 mem 64b base 0xF7D00000 tamanio 0x1000
+    PciIo-BAR3 mem pref 64b base 0x810400000 tamanio 0x4000
+00:1C.5 8086:1C1A clase 06:04 tipo 1
+    puente: bus 4..4 ventana prefetchable 0x810300000-0x8103FFFFF
+04:00.0 10EC:8136 clase 02:00 tipo 0
+    PciIo-BAR0 io base 0xC000 tamanio 0x100
+    PciIo-BAR2 mem 64b base 0xF7C00000 tamanio 0x1000
+    PciIo-BAR3 mem pref 64b base 0x810300000 tamanio 0x4000
+00:1D.0 8086:1C26 clase 0C:03 tipo 0
+    PciIo-BAR0 mem base 0xF7F01000 tamanio 0x1000
+00:1F.0 8086:1C5C clase 06:01 tipo 0
+00:1F.2 8086:1C02 clase 01:06 tipo 0
+    PciIo-BAR0 io base 0xF070 tamanio 0x10
+    PciIo-BAR1 io base 0xF060 tamanio 0x10
+    PciIo-BAR2 io base 0xF050 tamanio 0x10
+    PciIo-BAR3 io base 0xF040 tamanio 0x10
+    PciIo-BAR4 io base 0xF020 tamanio 0x20
+    PciIo-BAR5 mem base 0xF7F00000 tamanio 0x1000
+00:1F.3 8086:1C22 clase 0C:05 tipo 0
+    PciIo-BAR0 mem 64b base 0x81EF05000 tamanio 0x1000
+    PciIo-BAR3 io base 0xF000 tamanio 0x20
+00:1F.6 FFFF:FFFF clase FF:FF tipo 127
+>> GPU 01:00.0  1002:67DF
+  Configuracion extendida: PciIo no la entrega (error). Probando MMCONFIG directo...
+  Usando MMCONFIG en 0xF8000000 (tabla ACPI MCFG), validado contra PciIo.
+  Capacidad Resizable BAR encontrada en 0x200
+  Ventana MMIO de 64 bits del host bridge: 0x81EF00000 - 0x81EF05FFF
+  Ventana MMIO de 64 bits del host bridge: 0x800000000 - 0x8104FFFFF
+  Mapa de memoria de UEFI: 1 regiones de RAM sobre 4 GB, la ultima termina en 0x41EFFFFFF
+  Los rangos informados coinciden exactamente con BAR ya asignados: es lo OCUPADO, no el limite del host bridge.
+  Ventana estimada: 0x41F000000 - 0x81EF05FFF (del fin de la RAM al ultimo rango asignado; no se sube mas para quedar dentro del ACPI).
+  ReBAR entrada 0: BAR0 tamanio actual 256 MB (codigo 8) | soportados: 256 MB 512 MB 1 GB 2 GB 4 GB 
+  Pedido: hasta 1 GB (tope maxsize=11).
+  --- Intento: BAR0 -> 1 GB, en su sitio ---
+  La CPU direcciona 36 bits (hasta 0xFFFFFFFFF).
+  BAR2 (0x810000000, 2048 KB) quedaria pisado por BAR0: se movera a 0x840000000
+  El rango 0x800000000-0x8401FFFFF queda fuera de la ventana MMIO de 64 bits del host bridge. Abortado.
+  --- Intento: BAR0 -> 1 GB, reubicando BAR0 en un hueco libre (solo informativo) ---
+  La CPU direcciona 36 bits (hasta 0xFFFFFFFFF).
+  Hueco libre encontrado: 0x7BFE00000 - 0x7FFFFFFFF
+  BAR0 (0x800000000) se movera a 0x7C0000000
+  BAR2 (0x810000000, 2048 KB) se movera a 0x7BFE00000
+  Puente 00:01.0 ventana prefetchable 0x800000000-0x8101FFFFF  ->  0x7BFE00000-0x7FFFFFFFF
+  Plan informativo: BAR0 -> 1 GB en 0x7C0000000. Seria viable con allowmove=1.
+  --- Intento: BAR0 -> 512 MB, en su sitio ---
+  La CPU direcciona 36 bits (hasta 0xFFFFFFFFF).
+  BAR2 (0x810000000, 2048 KB) quedaria pisado por BAR0: se movera a 0x820000000
+  El rango 0x800000000-0x8201FFFFF queda fuera de la ventana MMIO de 64 bits del host bridge. Abortado.
+  RESULTADO: en su sitio NO es viable, pero SI hay plan reubicando BAR0 a 0x7C0000000 (1 GB). Para usarlo: allowmove=1 en rebar.cfg.
+Arrancando Windows Boot Manager...
