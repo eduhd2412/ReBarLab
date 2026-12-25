@@ -1,6 +1,7 @@
 # Pruebas de fluidez (25/12/2026)
 
 Equipo: Core i7-3770, placa H61, RX 570 de 4 GB (Windows la nombra «RX 580X»), 16 GB de RAM, Windows 11, 1366x768.
+Driver durante las pruebas: AMD Software 25.3.1 (lanzamiento 25/2/2025 según el propio programa).  
 Fuente de los datos: registro de MSI Afterburner (`HardwareMonitoring_2026-12-25.hml`) y capturas en `capturas/`.
 
 | Prueba | Horario | FPS mediana | FPS percentil 5 | Uso GPU | Uso CPU | Temp. GPU mediana / máx. (°C) | Temp. CPU máx. (°C) | Core (MHz) | Consumo GPU (W) | VRAM (MB) |
