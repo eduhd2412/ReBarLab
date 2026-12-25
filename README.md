@@ -140,6 +140,39 @@ Unigine Heaven 4.0, Direct3D11, 1366×768, 8×AA, calidad Ultra. Una corrida por
 
 Con una sola corrida por caso y diferencias de 1 a 3 % no se puede afirmar que sea una mejora real. GPU-Z marca «Graphics Driver Support: Unsupported GPU» porque AMD no da soporte oficial a esta generación.
 
+## Pruebas en juegos (25/12/2026)
+
+Driver: **R.ID 25.3.1 R2.5** (modificado, no oficial), RX 570 de 4 GB, i7-3770, 1366x768. Datos del registro de MSI Afterburner.
+Es la línea base para comparar después con otros drivers; **todavía no hay comparación entre drivers**. El estado de ReBAR en estas pruebas no quedó registrado.
+
+| Prueba | Horario | FPS mediana | FPS percentil 5 | Uso GPU | Uso CPU | Temp. GPU mediana / máx. (°C) | Temp. CPU máx. (°C) | Core (MHz) | Consumo GPU (W) | VRAM (MB) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Metro Exodus (DX12) | 10:58–11:03 | 65 | 57 | 100 % | 51 % | 74 / 85 | 73 | 1283 | 136 | 3716 |
+| Minecraft con shaders (OpenGL) | 11:07–11:07 | 87 | 64 | 99 % | 46 % | 71 / 74 | 72 | 1320 | 119 | 1938 |
+| Call of Duty MW4, con generación de fotogramas | 11:15–11:16 | 111 | 67 | 100 % | 91 % | 65 / 69 | 81 | 1320 | 105 | 3907 |
+| God of War (DX11) | 11:40–11:42 | 67 | 56 | 98 % | 69 % | 72 / 75 | 81 | 1320 | 119 | 3228 |
+| Tramo sin capturas | 11:19–11:38 | 109 | 78 | 90 % | 79 % | 64 / 78 | 80 | 1320 | 94 | 2649 |
+
+Los tramos incluyen menús, cargas y cinemáticas. En Call of Duty los FPS incluyen fotogramas generados (AMD FSR).
+
+### Metro Exodus
+
+![Metro Exodus](pruebas/capturas/MetroExodus_110050.jpg)
+
+### Call of Duty: Modern Warfare 4
+
+![Call of Duty: Modern Warfare 4](pruebas/capturas/CoD_111537.jpg)
+
+### God of War
+
+![God of War](pruebas/capturas/GoW_114123.jpg)
+
+### Minecraft con shaders
+
+![Minecraft con shaders](pruebas/capturas/Minecraft_110713.jpg)
+
+Más capturas y el registro completo: [pruebas/](pruebas/README.md). Perfil, scripts y drivers: [perfil/](perfil/README.md).
+
 ## Si algo falla
 
 - **Tras aplicar, no hay imagen o el monitor se queda en el logo de arranque.** Apaga con el botón de encendido, quita el pendrive y arranca normal: todo vuelve a como estaba. Guarda el `rebar.log` del pendrive antes de volver a intentarlo.
@@ -193,8 +226,3 @@ Tested on one machine only. Gain in Unigine Heaven 4.0: +1.5 % to +2.6 %, single
 ## Licencia y créditos
 
 [MIT](LICENSE). Hecho por un aficionado, con ayuda de Claude (Anthropic), probado en una sola máquina y sin garantía de ningún tipo.
-
-## Pruebas y perfil de la RX 570
-
-- [Pruebas de fluidez](pruebas/README.md)
-- [Perfil, scripts y enlaces a drivers](perfil/README.md)
