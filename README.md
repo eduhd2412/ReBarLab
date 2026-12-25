@@ -5,7 +5,7 @@ Una aplicación UEFI escrita desde cero que corre desde un pendrive, antes de Wi
 
 > English summary at the [bottom](#english-summary).
 
-| | |
+| Dato | Detalle |
 |---|---|
 | **Probado en** | Placa Intel H61 OEM (BIOS AMI Aptio IV 4.6.5), Core i7-3770, Radeon RX 570 de 4 GB (Windows y GPU-Z la nombran «RX 580X»; ID `1002:67DF`), Windows 11 |
 | **Resultado** | BAR0 de 256 MB a **1 GB** y a **2 GB**. Windows y el driver de AMD cargan. GPU-Z muestra «Resizable BAR: Enabled». |
