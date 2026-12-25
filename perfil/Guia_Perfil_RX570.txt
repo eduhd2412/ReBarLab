@@ -1,0 +1,38 @@
+﻿PERFIL RX 570 - RONDA C
+
+ANTES
+- Instala la 26.12.1 limpia y mide la ronda B. Sin eso no hay con que comparar.
+- Crea un punto de restauracion de Windows.
+
+1. SCRIPT
+- Pon PerfilRX570.ps1 y Ejecutar_Perfil.bat en la misma carpeta.
+- Ejecuta el .bat, elige 1 (estado), luego 3 (fijar) y reinicia.
+- Para volver atras: opcion 4 y reinicia.
+
+Que cambia:
+- Desactiva ULPS y el reposo profundo del reloj de la GPU.
+- Cache de shaders siempre activa.
+- Plan de energia "Maximo rendimiento RX570": CPU al 100 %, sin suspension ni hibernacion con el PC
+  enchufado, y sin ahorro en PCI Express.
+- Impide que Windows Update instale drivers (de TODOS los dispositivos).
+  Las actualizaciones de seguridad siguen activas.
+Aviso: consumira y calentara algo mas en reposo.
+
+2. PERFIL FIJO EN MSI AFTERBURNER
+- Core, memoria, voltaje y limite de potencia: sin cambios (sin overclock aun).
+- Configuracion > Ventilador > activa el control automatico por software
+  y dibuja esta curva:
+    40 C = 40 %     50 C = 70 %     60 C = 75 %
+    70 C = 85 %     75 C = 92 %     80 C = 100 %
+- Guarda en el perfil 1, pulsa el boton de Windows (aplicar al iniciar) y
+  activa en General "Iniciar con Windows" e "Iniciar minimizado".
+- No ajustes ventiladores ni relojes a la vez en AMD Software.
+
+3. AMD SOFTWARE (a mano)
+- Graficos: Radeon Chill desactivado.
+- Preferencias: desactiva la busqueda automatica de actualizaciones,
+  si tu version muestra esa opcion.
+
+4. COMPARAR
+- Mismas zonas y ajustes que en la ronda B, 3 pasadas.
+- En Afterburner marca FPS, 1% low y temperatura, y guarda el historial.

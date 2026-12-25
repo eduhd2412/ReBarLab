@@ -193,3 +193,8 @@ Tested on one machine only. Gain in Unigine Heaven 4.0: +1.5 % to +2.6 %, single
 ## Licencia y créditos
 
 [MIT](LICENSE). Hecho por un aficionado, con ayuda de Claude (Anthropic), probado en una sola máquina y sin garantía de ningún tipo.
+
+## Pruebas y perfil de la RX 570
+
+- [Pruebas de fluidez](pruebas/README.md)
+- [Perfil, scripts y enlaces a drivers](perfil/README.md)
