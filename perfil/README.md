@@ -20,7 +20,7 @@ Ajustes propios para aplicar sobre **Adrenalin 26.12.1** limpia. No modifica los
 - Web del proyecto: <https://rdn-id.com/>
 - [Descarga de la 25.3.1 R2.5 (SourceForge)](https://sourceforge.net/projects/radeon-id-distribution/files/Release%20Polaris-Vega-Navi/WHQL-R-ID-Software-Hybrid-25.3.1-R2.5-Win10-Win11-PolarisVegaNavi-Sophronia.7z/download)
 
-La versión instalada muestra «25.3.1»; no está confirmado que sea la revisión R2.5.
+Versión confirmada: `WHQL-R-ID-Software-Hybrid-25.3.1-R2.5-Win10-Win11-PolarisVegaNavi-Sophronia`.
 
 ## Driver para la ronda B
 
