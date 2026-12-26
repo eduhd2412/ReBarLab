@@ -104,6 +104,70 @@ Una clave por línea, sin comentarios en la misma línea.
 
 El resultado queda en `rebar.log` en el mismo pendrive.
 
+## Capturas del pendrive en funcionamiento
+
+Fotogramas de videos grabados con el teléfono en el equipo de prueba (H61, RX 570) el 23 y 24/12/2026.
+
+### Elegir el pendrive
+
+![Elegir el pendrive](capturas-pendrive/01_menu_arranque.jpg)
+
+Menú de arranque de la placa. Se elige la entrada `UEFI: KingstonDataTraveler`.
+
+### Fallo (1): la aplicación dice OK
+
+![Fallo (1): la aplicación dice OK](capturas-pendrive/02_fallo_texto.jpg)
+
+BAR0 reubicado a 1 GB en `0x840000000`. ReBarLab informa `RESULTADO: OK`.
+
+### Fallo (2): el arranque se queda en el logo
+
+![Fallo (2): el arranque se queda en el logo](capturas-pendrive/03_fallo_logo.jpg)
+
+Después de ese `OK`, el video sigue en el logo de la placa sin llegar a Windows. Esa dirección quedaba fuera de la ventana (ver la tabla de direcciones).
+
+### Modo informe, 1 GB
+
+![Modo informe, 1 GB](capturas-pendrive/04_informe_1gb.jpg)
+
+No cambia nada: avisa que en su sitio no es viable, pero sí reubicando BAR0 a `0x7C0000000` (`allowmove=1`).
+
+### Éxito con 1 GB
+
+![Éxito con 1 GB](capturas-pendrive/05_aplicado_1gb.jpg)
+
+Modo aplicar: BAR0 reubicado a `0x7C0000000`, `RESULTADO: OK`.
+
+### Comprobación en GPU-Z, 1 GB
+
+![Comprobación en GPU-Z, 1 GB](capturas-pendrive/06_gpuz_1gb.jpg)
+
+En Windows: Resizable BAR `Enabled`, BAR0 de 1024 MB.
+
+### Modo informe, 2 GB
+
+![Modo informe, 2 GB](capturas-pendrive/07_informe_2gb.jpg)
+
+No cambia nada: propone reubicar BAR0 a `0x780000000` para llegar a 2 GB.
+
+### Sin aplicar no hay cambios
+
+![Sin aplicar no hay cambios](capturas-pendrive/08_gpuz_sin_aplicar.jpg)
+
+GPU-Z tras el modo informe: Resizable BAR `Disabled`, BAR0 de 256 MB.
+
+### Éxito con 2 GB
+
+![Éxito con 2 GB](capturas-pendrive/09_aplicado_2gb.jpg)
+
+Modo aplicar: BAR0 reubicado a `0x780000000`, `RESULTADO: OK`.
+
+### Comprobación en GPU-Z, 2 GB
+
+![Comprobación en GPU-Z, 2 GB](capturas-pendrive/10_gpuz_2gb.jpg)
+
+En Windows: Resizable BAR `Enabled`, BAR0 de 2048 MB.
+
 ## Cómo funciona
 
 Una BIOS vieja no sabe pedirle a la tarjeta que agrande su BAR0. ReBarLab lo hace por ella, en este orden:
