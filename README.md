@@ -9,7 +9,7 @@ Una aplicación UEFI escrita desde cero que corre desde un pendrive, antes de Wi
 |---|---|
 | **Probado en** | Placa Intel H61 OEM (BIOS AMI Aptio IV 4.6.5), Core i7-3770, Radeon RX 570 de 4 GB (Windows y GPU-Z la nombran «RX 580X»; ID `1002:67DF`), Windows 11 |
 | **Resultado** | BAR0 de 256 MB a **1 GB** y a **2 GB**. Windows y el driver de AMD cargan. GPU-Z muestra «Resizable BAR: Enabled». |
-| **Rendimiento** | +1,5 % a +2,6 % en Unigine Heaven (una corrida por caso). Es del tamaño del ruido de la medición. |
+| **Rendimiento** | Hay [mediciones en 4 juegos](#pruebas-en-juegos-25122026), pero **no comparan con y sin ReBAR**: todavía no hay una mejora demostrada. |
 | **Permanencia** | Solo con el pendrive puesto. Sin él, el PC arranca como siempre. No toca la BIOS, la NVRAM ni los discos. |
 | **Versión** | 1.3 · diciembre de 2026 |
 
@@ -20,11 +20,17 @@ En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB**
 ## Lee esto primero
 
 - Se probó en **un solo PC**. En otra placa puede no funcionar o necesitar cambios.
-- Lo hizo un aficionado con ayuda de Claude, una IA de Anthropic. No es un producto, no tiene soporte y se publica **sin garantía**. Úsalo bajo tu responsabilidad.
+- Lo hizo un aficionado con ayuda de Claude, una IA de Anthropic. No es un producto ni es un proyecto oficial de AMD. Las dudas se atienden en los *issues* del repositorio. Se publica **sin garantía**: úsalo bajo tu responsabilidad.
 - Cambia la configuración PCI de la tarjeta antes de que arranque Windows. Verifica cada escritura y se deshace solo si algo no cuadra. Aun así, puede dejarte sin imagen hasta que reinicies sin el pendrive.
 - La mejora de rendimiento medida es pequeña. Si buscas FPS, probablemente no compense el paso extra de arrancar desde el pendrive.
 - No ejecutes un `.efi` de nadie sin leer su código. Aquí está completo en [`src/rebarlab.c`](src/rebarlab.c).
 - **No sirve para saltarse requisitos de anti-trampas** (TPM, Secure Boot). Al contrario: la aplicación no está firmada, así que necesita Secure Boot desactivado.
+
+## ¿Por qué AMD Software (Adrenalin) no lo marca como habilitado?
+
+AMD no ofrece Smart Access Memory de forma oficial en Polaris (RX 400/500). ReBarLab agranda el BAR0 en el hardware, que es lo que GPU-Z muestra como «Resizable BAR: Enabled», pero **no modifica el driver**. Que el BAR sea grande no garantiza que el driver lo aproveche.
+
+Existe un método de la comunidad que activa esa parte del driver con valores del registro de Windows ([explicación](https://github.com/FamousMonsterr/Vega-ReBAR-Fix)). **ReBarLab no lo incluye y no se ha probado en este proyecto.**
 
 ## Requisitos
 
@@ -197,17 +203,6 @@ Nada queda guardado. Los detalles y lo que costó entender están en [`docs/NOTA
 | `0x840000000` | BAR0 de la v1.2 (**fuera**; Código 12) |
 | `0x7C0000000` / `0x780000000` | BAR0 de la v1.3, de 1 GB / 2 GB (**dentro**) |
 
-## Resultados medidos
-
-Unigine Heaven 4.0, Direct3D11, 1366×768, 8×AA, calidad Ultra. Una corrida por caso; la tarjeta iba al 99 % de carga.
-
-| Tessellation | Sin ReBAR (256 MB) | Con ReBAR (1 GB) | Diferencia |
-|---|---|---|---|
-| Extreme | 78,0 FPS · 1965 | 79,2 FPS · 1995 | +1,5 % |
-| Disabled | 112,2 FPS · 2825 | 115,1 FPS · 2899 | +2,6 % |
-
-Con una sola corrida por caso y diferencias de 1 a 3 % no se puede afirmar que sea una mejora real. GPU-Z marca «Graphics Driver Support: Unsupported GPU» porque AMD no da soporte oficial a esta generación.
-
 ## Pruebas en juegos (25/12/2026)
 
 Driver: **R.ID 25.3.1 R2.5** (modificado, no oficial), RX 570 de 4 GB, i7-3770, 1366x768. Datos del registro de MSI Afterburner.
@@ -289,7 +284,7 @@ ReBarLab is a self-written UEFI application, run from a FAT32 USB stick, that en
 
 Key finding: Windows only accepts a BAR inside the 64-bit window declared by the ACPI `_CRS` of the root bus (here `0x41F000000`–`0x81EFFFFFF`, from the end of RAM to the last BIOS-assigned BAR). Placing BAR0 outside it gave Device Manager Code 12, no AMD driver and a monitor stuck on the boot logo (v1.2). Version 1.3 estimates that window and relocates inside it.
 
-Tested on one machine only. Gain in Unigine Heaven 4.0: +1.5 % to +2.6 %, single runs, within noise. Written by a hobbyist with help from Claude (an AI by Anthropic). No warranty. The app is unsigned, so Secure Boot must be off. Quick start: copy `release/`, run `Preparar_USB_ReBAR.ps1 -Accion Preparar -Modo Probe`, boot the USB via the UEFI boot menu, read the log with `-Accion Log`, and only apply if it says a relocation plan exists.
+Tested on one machine only. No performance gain has been demonstrated yet: the game measurements do not compare ReBAR on and off. Written by a hobbyist with help from Claude (an AI by Anthropic). No warranty. The app is unsigned, so Secure Boot must be off. Quick start: copy `release/`, run `Preparar_USB_ReBAR.ps1 -Accion Preparar -Modo Probe`, boot the USB via the UEFI boot menu, read the log with `-Accion Log`, and only apply if it says a relocation plan exists.
 
 ## Licencia y créditos
 

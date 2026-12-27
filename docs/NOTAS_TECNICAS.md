@@ -70,4 +70,4 @@ Cómo ver la ventana de tu placa (solo lectura): [`diagnostics/Diagnostico_LogCo
 - Requiere que la tarjeta ya esté por encima de 4 GB (Above 4G Decoding activado y CSM desactivado).
 - La aplicación no está firmada: requiere Secure Boot desactivado.
 - El efecto dura una sesión: tras suspender o hibernar, el firmware puede restaurar las ventanas originales; usa *Reiniciar*.
-- La mejora de rendimiento medida está dentro del ruido (+1,5 % a +2,6 % en Heaven, una corrida por caso).
+- No hay una mejora de rendimiento demostrada: las mediciones en juegos (ver pruebas/) no comparan con y sin ReBAR.
