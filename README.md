@@ -32,6 +32,10 @@ En el equipo de prueba, **sí**: con BAR0 de 2 GB, *Rendimiento → Ajuste* mues
 
 ![Adrenalin y GPU-Z con BAR de 2 GB](adrenalin/adrenalin_rebar_activado_2gb.png)
 
+El mismo equipo, con la versión del driver: **25.3.1** (31.0.23013.14001, R.ID modificado). Con 2 GB, DirectCompute, DirectML y OpenGL 4.6 siguen marcados.
+
+![Driver 25.3.1 y Adrenalin con BAR de 2 GB](adrenalin/adrenalin_y_driver_2gb.png)
+
 AMD no ofrece esta función de forma oficial en Polaris (RX 400/500), así que con otro driver o en otro equipo puede no aparecer. Para ese caso hay un script **experimental** en [`adrenalin/`](adrenalin), con opción de deshacer, todavía sin probar en este proyecto.
 
 Que aparezca activado no demuestra que haya más FPS.
