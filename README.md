@@ -13,6 +13,10 @@ Una aplicación UEFI escrita desde cero que corre desde un pendrive, antes de Wi
 | **Permanencia** | Solo con el pendrive puesto. Sin él, el PC arranca como siempre. No toca la BIOS, la NVRAM ni los discos. |
 | **Versión** | 1.3 · diciembre de 2026 |
 
+## Experimental: 4 GB (versión 1.4)
+
+En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB** de BAR0. En el equipo de prueba Windows cargó la tarjeta, pero GPU-Z **dejó sin marcar DirectCompute, DirectML y OpenGL**, cosa que no pasó sin ReBarLab ni con 2 GB. No se ha medido mejora de FPS. Las capturas, los riesgos y el caso de las tarjetas de 8 GB están en [su documentación](experimental-4gb/README.md). Para uso normal, sigue con `release/`.
+
 ## Lee esto primero
 
 - Se probó en **un solo PC**. En otra placa puede no funcionar o necesitar cambios.
