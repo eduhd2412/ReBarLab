@@ -24,7 +24,7 @@
     Aplicar    Hace el cambio de verdad (en esta sesion de arranque; no es permanente).
 
 .PARAMETER Tamano
-    512MB, 1GB (por defecto), 2GB o 4GB (EXPERIMENTAL: 4GB solo se ha probado en el simulador).
+    512MB, 1GB (por defecto), 2GB o 4GB (EXPERIMENTAL: con 4GB, GPU-Z pierde funciones; ver README.md).
 
 .PARAMETER Unidad
     Letra del USB (ej. E). Si no se indica, se detecta.
