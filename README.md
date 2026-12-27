@@ -34,7 +34,7 @@ Es el soporte del proyecto ReBarLab, no de AMD ni del fabricante de tu placa o t
 
 ## ¿Lo reconoce AMD Software (Adrenalin)?
 
-En el equipo de prueba, **sí**: con BAR0 de 2 GB, *Rendimiento → Ajuste* muestra «Resizable BAR: Activado» (27/12/2026).
+En el equipo de prueba, **sí**: con BAR0 de 2 GB, *Rendimiento → Ajuste* muestra «Resizable BAR: Activado» (27/12/2026). El driver de ese equipo (R.ID modificado) **ya tiene en el registro** los tres valores que activan el ReBAR en Polaris (`KMD_RebarControlMode`, `KMD_RebarControlSupport`, `KMD_EnableReBarForLegacyASIC`), así que con el driver oficial sin ellos puede no aparecer.
 
 ![Adrenalin y GPU-Z con BAR de 2 GB](adrenalin/adrenalin_rebar_activado_2gb.png)
 
