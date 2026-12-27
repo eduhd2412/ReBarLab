@@ -133,5 +133,5 @@ HONESTIDAD (leer)
   allowmove=0          1 permite reubicar BAR0 en un hueco libre si no cabe en su sitio
   vendor=0x1002        fabricante de la GPU a buscar (0x1002 = AMD)
 
-1.4-experimental: agrega 4 GB (opciones 9 y 10 del menu). Probado SOLO en el simulador,
-no en hardware real. Haz primero la 9. Para deshacer: quitar el USB y reiniciar.
+1.4-experimental: agrega 4 GB (opciones 9 y 10 del menu). Probado una vez en una RX 570
+de 4 GB real: GPU-Z pierde funciones (ver README.md). Haz primero la 9. Para deshacer: quitar el USB y reiniciar.
