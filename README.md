@@ -17,10 +17,16 @@ Una aplicación UEFI escrita desde cero que corre desde un pendrive, antes de Wi
 
 En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB** de BAR0. En el equipo de prueba Windows cargó la tarjeta, pero GPU-Z **dejó sin marcar DirectCompute, DirectML y OpenGL**, cosa que no pasó sin ReBarLab ni con 2 GB. No se ha medido mejora de FPS. Las capturas, los riesgos y el caso de las tarjetas de 8 GB están en [su documentación](experimental-4gb/README.md). Para uso normal, sigue con `release/`.
 
+## Soporte oficial
+
+**ReBarLab tiene soporte oficial de su autor.** Si tienes dudas o algo falla, abre un *issue* en [este repositorio](https://github.com/eduhd2412/ReBarLab/issues) con tu `rebar.log` (sin datos personales), la placa, la tarjeta y la versión del driver.
+
+Es el soporte del proyecto ReBarLab, no de AMD ni del fabricante de tu placa o tarjeta.
+
 ## Lee esto primero
 
 - Se probó en **un solo PC**. En otra placa puede no funcionar o necesitar cambios.
-- Lo hizo un aficionado con ayuda de Claude, una IA de Anthropic. No es un producto ni es un proyecto oficial de AMD. Las dudas se atienden en los *issues* del repositorio. Se publica **sin garantía**: úsalo bajo tu responsabilidad.
+- Lo hizo un aficionado con ayuda de Claude, una IA de Anthropic. No es un producto comercial ni un proyecto de AMD. Se publica **sin garantía**: úsalo bajo tu responsabilidad.
 - Cambia la configuración PCI de la tarjeta antes de que arranque Windows. Verifica cada escritura y se deshace solo si algo no cuadra. Aun así, puede dejarte sin imagen hasta que reinicies sin el pendrive.
 - La mejora de rendimiento medida es pequeña. Si buscas FPS, probablemente no compense el paso extra de arrancar desde el pendrive.
 - No ejecutes un `.efi` de nadie sin leer su código. Aquí está completo en [`src/rebarlab.c`](src/rebarlab.c).
@@ -293,7 +299,7 @@ ReBarLab is a self-written UEFI application, run from a FAT32 USB stick, that en
 
 Key finding: Windows only accepts a BAR inside the 64-bit window declared by the ACPI `_CRS` of the root bus (here `0x41F000000`–`0x81EFFFFFF`, from the end of RAM to the last BIOS-assigned BAR). Placing BAR0 outside it gave Device Manager Code 12, no AMD driver and a monitor stuck on the boot logo (v1.2). Version 1.3 estimates that window and relocates inside it.
 
-Tested on one machine only. No performance gain has been demonstrated yet: the game measurements do not compare ReBAR on and off. Written by a hobbyist with help from Claude (an AI by Anthropic). No warranty. The app is unsigned, so Secure Boot must be off. Quick start: copy `release/`, run `Preparar_USB_ReBAR.ps1 -Accion Preparar -Modo Probe`, boot the USB via the UEFI boot menu, read the log with `-Accion Log`, and only apply if it says a relocation plan exists.
+Tested on one machine only. No performance gain has been demonstrated yet: the game measurements do not compare ReBAR on and off. Written by a hobbyist with help from Claude (an AI by Anthropic). Official project support is provided by the author through GitHub issues (this is not AMD support). No warranty. The app is unsigned, so Secure Boot must be off. Quick start: copy `release/`, run `Preparar_USB_ReBAR.ps1 -Accion Preparar -Modo Probe`, boot the USB via the UEFI boot menu, read the log with `-Accion Log`, and only apply if it says a relocation plan exists.
 
 ## Licencia y créditos
 
