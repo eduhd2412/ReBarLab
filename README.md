@@ -46,6 +46,10 @@ AMD no ofrece esta función de forma oficial en Polaris (RX 400/500), así que c
 
 Que aparezca activado no demuestra que haya más FPS.
 
+## Driver más reciente (experimental)
+
+En [`driver/`](driver) hay un instalador para usar Adrenalin 26.12.1 con los ajustes de Resizable BAR y energía, con riesgos y resultados.
+
 ## Requisitos
 
 - Windows en modo **UEFI** con disco **GPT**, **CSM desactivado** y **Above 4G Decoding activado** en la BIOS (así estaba la placa de prueba, con la tarjeta ya mapeada por encima de 4 GB).
