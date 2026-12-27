@@ -30,7 +30,7 @@ En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB**
 
 AMD no ofrece Smart Access Memory de forma oficial en Polaris (RX 400/500). ReBarLab agranda el BAR0 en el hardware, que es lo que GPU-Z muestra como «Resizable BAR: Enabled», pero **no modifica el driver**. Que el BAR sea grande no garantiza que el driver lo aproveche.
 
-Existe un método de la comunidad que activa esa parte del driver con valores del registro de Windows ([explicación](https://github.com/FamousMonsterr/Vega-ReBAR-Fix)). **ReBarLab no lo incluye y no se ha probado en este proyecto.**
+En [`adrenalin/`](adrenalin) hay un script **experimental** que activa esa parte del driver con tres valores de registro y permite deshacerlo. Todavía no está probado en este proyecto.
 
 ## Requisitos
 
@@ -271,6 +271,7 @@ Necesita Linux, `gcc` y `clang`.
 ## Estructura
 
 ```
+adrenalin/      Script experimental para Smart Access Memory en el driver
 release/        Lo que se usa: BOOTx64.efi, script, menú .bat y LEEME
 src/            Código fuente de la aplicación UEFI (rebarlab.c)
 tests/          Simulador de firmware y script de pruebas
