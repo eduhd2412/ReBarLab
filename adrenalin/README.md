@@ -1,6 +1,6 @@
 # Smart Access Memory en Adrenalin (experimental)
 
-ReBarLab agranda el BAR0 en el hardware, pero el driver de AMD no activa Smart Access Memory por su cuenta en Polaris (RX 400/500). Este script pone tres valores de registro que la comunidad usa para activarlo:
+ReBarLab agranda el BAR0 en el hardware. **Antes de usar este script, mira en AMD Software → Rendimiento → Ajuste: si ya dice «Resizable BAR: Activado», no lo necesitas** (así aparece en el [equipo de prueba](adrenalin_rebar_activado_2gb.png)). Si no aparece, este script pone tres valores de registro que la comunidad usa para activarlo:
 
 `KMD_RebarControlMode`, `KMD_RebarControlSupport` y `KMD_EnableReBarForLegacyASIC`, los tres en `1`.
 

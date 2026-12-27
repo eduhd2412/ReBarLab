@@ -26,11 +26,15 @@ En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB**
 - No ejecutes un `.efi` de nadie sin leer su código. Aquí está completo en [`src/rebarlab.c`](src/rebarlab.c).
 - **No sirve para saltarse requisitos de anti-trampas** (TPM, Secure Boot). Al contrario: la aplicación no está firmada, así que necesita Secure Boot desactivado.
 
-## ¿Por qué AMD Software (Adrenalin) no lo marca como habilitado?
+## ¿Lo reconoce AMD Software (Adrenalin)?
 
-AMD no ofrece Smart Access Memory de forma oficial en Polaris (RX 400/500). ReBarLab agranda el BAR0 en el hardware, que es lo que GPU-Z muestra como «Resizable BAR: Enabled», pero **no modifica el driver**. Que el BAR sea grande no garantiza que el driver lo aproveche.
+En el equipo de prueba, **sí**: con BAR0 de 2 GB, *Rendimiento → Ajuste* muestra «Resizable BAR: Activado» (27/12/2026).
 
-En [`adrenalin/`](adrenalin) hay un script **experimental** que activa esa parte del driver con tres valores de registro y permite deshacerlo. Todavía no está probado en este proyecto.
+![Adrenalin y GPU-Z con BAR de 2 GB](adrenalin/adrenalin_rebar_activado_2gb.png)
+
+AMD no ofrece esta función de forma oficial en Polaris (RX 400/500), así que con otro driver o en otro equipo puede no aparecer. Para ese caso hay un script **experimental** en [`adrenalin/`](adrenalin), con opción de deshacer, todavía sin probar en este proyecto.
+
+Que aparezca activado no demuestra que haya más FPS.
 
 ## Requisitos
 
