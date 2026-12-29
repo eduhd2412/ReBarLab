@@ -18,10 +18,11 @@ Todos los valores están en [Perfil_RX570_1400_2000.xml](Perfil_RX570_1400_2000.
 
 **Comprobado (28/12/2026):** 6 pasadas de Unigine Tropics 1.3 en dos series de 3, sin congelamientos, con 61 a 63 °C en las capturas y unos 126 a 128 W de GPU. El núcleo marcó 1400 MHz y la memoria 2000 MHz.
 
+**Arranque automático (29/12/2026):** probado en el equipo de prueba; el perfil se aplica pasados los 60 segundos de iniciar sesión. No se ha probado su bloqueo tras un apagado incorrecto.
+
 **Todavía sin comprobar:**
 - Sesiones largas de juego.
-- Que el perfil se conserve tras reiniciar.
-- El arranque automático en Windows.
+- Que Adrenalin conserve el perfil por sí solo tras reiniciar (sin el arranque automático).
 - Otras tarjetas, incluidas otras RX 570.
 
 Por lo tanto es **estable en las pruebas realizadas**, no una garantía de estabilidad general.
@@ -72,9 +73,9 @@ Para la serie 2 se importó una copia pensada para 1200 mV, pero Adrenalin **sig
 
 El XML lleva la revisión `EF`. Si tu tarjeta es otra, no lo fuerces.
 
-## Arranque automático (experimental, sin probar en Windows)
+## Arranque automático (experimental, probado en un solo PC)
 
-[PerfilEdu_autoinicio.zip](PerfilEdu_autoinicio.zip) aplica el perfil al iniciar sesión mediante ADLX, la API de AMD. Úsalo solo si Adrenalin pierde el perfil al reiniciar.
+[PerfilEdu_autoinicio.zip](PerfilEdu_autoinicio.zip) aplica el perfil al iniciar sesión mediante ADLX, la API de AMD. Sirve para que el perfil se vuelva a aplicar en cada inicio.
 
 Descomprime todo y abre `MENU.bat`: **1** comprueba sin cambiar nada, **2** aplica, **3** aplica y activa en cada inicio, **4** quita el arranque automático.
 
