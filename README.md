@@ -17,6 +17,10 @@ Una aplicación UEFI escrita desde cero que corre desde un pendrive, antes de Wi
 
 En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB** de BAR0. En el equipo de prueba Windows cargó la tarjeta, pero GPU-Z **dejó sin marcar DirectCompute, DirectML y OpenGL**, cosa que no pasó sin ReBarLab ni con 2 GB. No se ha medido mejora de FPS. Las capturas, los riesgos y el caso de las tarjetas de 8 GB están en [su documentación](experimental-4gb/README.md). Para uso normal, sigue con `release/`.
 
+## Perfil de overclock (RX 570)
+
+En [`perfil-oc/`](perfil-oc) está el perfil de Adrenalin de 1400 / 2000 MHz: pasó 6 pasadas de Unigine Tropics con cerca de +6 % de FPS. Las sesiones largas de juego siguen sin probar. Lee ahí los riesgos antes de usarlo.
+
 ## Soporte oficial
 
 **ReBarLab tiene soporte oficial de su autor.** Si tienes dudas o algo falla, abre un *issue* en [este repositorio](https://github.com/eduhd2412/ReBarLab/issues) con tu `rebar.log` (sin datos personales), la placa, la tarjeta y la versión del driver.
