@@ -20,8 +20,10 @@ Todos los valores están en [Perfil_RX570_1400_2000.xml](Perfil_RX570_1400_2000.
 
 **Arranque automático (29/12/2026):** probado en el equipo de prueba; el perfil se aplica pasados los 60 segundos de iniciar sesión. No se ha probado su bloqueo tras un apagado incorrecto.
 
+**Reporte de uso (29/12/2026):** el usuario del equipo de prueba informa que el perfil se portó totalmente estable, como un perfil predefinido, sin fallas. No se registraron duración ni juegos.
+
 **Todavía sin comprobar:**
-- Sesiones largas de juego.
+- Sesiones de juego con duración y temperaturas registradas.
 - Que Adrenalin conserve el perfil por sí solo tras reiniciar (sin el arranque automático).
 - Otras tarjetas, incluidas otras RX 570.
 

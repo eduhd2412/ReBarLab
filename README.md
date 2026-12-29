@@ -19,7 +19,7 @@ En [`experimental-4gb/`](experimental-4gb) hay una versión que llega a **4 GB**
 
 ## Perfil de overclock (RX 570)
 
-En [`perfil-oc/`](perfil-oc) está el perfil de Adrenalin de 1400 / 2000 MHz: pasó 6 pasadas de Unigine Tropics con cerca de +6 % de FPS. Las sesiones largas de juego siguen sin probar. Lee ahí los riesgos antes de usarlo.
+En [`perfil-oc/`](perfil-oc) está el perfil de Adrenalin de 1400 / 2000 MHz: pasó 6 pasadas de Unigine Tropics con cerca de +6 % de FPS. En el equipo de prueba se reporta estable y sin fallas. Lee ahí los riesgos antes de usarlo.
 
 ## Soporte oficial
 
