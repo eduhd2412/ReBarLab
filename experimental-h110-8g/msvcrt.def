@@ -1,0 +1,22 @@
+LIBRARY msvcrt.dll
+EXPORTS
+fopen
+fclose
+fflush
+fputs
+_unlink
+_snprintf
+printf
+fread
+fwrite
+memcpy
+memset
+malloc
+calloc
+free
+strcpy
+strstr
+getenv
+memcmp
+strlen
+puts
