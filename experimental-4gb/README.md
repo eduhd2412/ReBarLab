@@ -10,9 +10,10 @@ Agrega a ReBarLab la opción de agrandar BAR0 a **4 GB**: opción `9` del menú 
 - **No se ha medido ninguna mejora de FPS** con 4 GB. No des por hecho que rinde más que con 2 GB.
 
 ## Riesgos y problemas conocidos
-- **Con 4 GB, GPU-Z dejó sin marcar DirectCompute, DirectML y OpenGL.** Los juegos o programas que dependan de ellos podrían fallar. No se comprobó con un programa real si fallan o si solo GPU-Z los detecta mal.
-- La causa no se conoce. Una hipótesis sin comprobar: alguna parte del software guarda el tamaño en 32 bits, y 4 GB no cabe.
-- Se observó en un solo arranque, en un solo PC, con Adrenalin 25.3.1 (driver modificado R.ID).
+- **Con 4 GB, GPU-Z dejó sin marcar DirectCompute, DirectML y OpenGL — y no es solo un problema de detección.** Con Adrenalin 26.12.1, probar con 4 GB hizo que GPU Caps Viewer y GPU Shark crashearan al abrir (`0xC0000005`, acceso inválido, en `vulkan-1.dll` y `atioglxx.dll` respectivamente), y RWEverything falló en un intento. Es decir: las tres funciones no solo aparecen desmarcadas en GPU-Z, cualquier programa que cree un contexto OpenGL/Vulkan o consulte el espacio de configuración PCI puede fallar de verdad.
+- **Causa raíz identificada (placa H61 de prueba):** el firmware (AMI Aptio IV) solo reporta por ACPI una ventana MMIO de 64 bits minúscula (~272 MB: lo que ya estaba ocupado por el BAR existente), no el límite real del host bridge. ReBarLab ya detecta esto (ver `WidenAperture()` en `src/rebarlab.c`) y recurre a una ventana **estimada** (desde el final de la RAM hasta el último BAR conocido) para poder ubicar el BAR de 4 GB — en las pruebas, terminó en `0x700000000`. El algoritmo elige ahí la posición más conservadora posible dentro de lo que puede inferir, pero esa estimación no está verificada por el firmware, y esta generación de hardware (Sandy/Ivy Bridge + H61, sin "Above 4G Decoding" nativo) no parece enrutar de forma confiable el tráfico sostenido de GPU en esa zona, aunque la escritura/lectura del registro BAR se verifique bien al aplicar el cambio.
+- En la placa de prueba, **2 GB sigue siendo el límite estable real**, no una limitación del código: 4 GB puede funcionar en placas más nuevas con soporte nativo de Above-4G-Decoding (~2016 en adelante), pero en plataformas de la era H61 es alto riesgo.
+- Se observó en un solo arranque, en un solo PC, con Adrenalin 25.3.1 y luego 26.12.1 (driver modificado R.ID y oficial).
 - No se ha probado la estabilidad en juegos.
 - Puede quedarse sin imagen o dar Código 12. Para deshacer: apaga, quita el pendrive y enciende.
 - Si 4 GB no es viable en tu placa, la aplicación puede aplicar un tamaño menor: revisa el log.
